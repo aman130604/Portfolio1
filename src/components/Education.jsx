@@ -1,79 +1,71 @@
-import { useScrollAnimation } from '../hooks/useScrollAnimation'
+import { motion } from 'framer-motion'
+import { MapPin } from 'lucide-react'
+import { EDUCATION } from '../data/portfolioData'
+
+const revealEase = [0.22, 1, 0.36, 1]
 
 function Education() {
-  const ref = useScrollAnimation()
-  const education = [
-    {
-      id: 1,
-      degree: "B.Tech Computer Science Engineering",
-      school: "Lovely Professional University",
-      duration: "Aug 2023 - Present",
-      gpa: "CGPA: 7.7",
-      location: "Punjab, India",
-      description: "Strong foundation in Data Structures, Algorithms, and modern web technologies"
-    },
-    {
-      id: 2,
-      degree: "Intermediate (12th Grade)",
-      school: "Sunshine Residential Public School",
-      duration: "Apr 2021 - Mar 2022",
-      percentage: "74%",
-      location: "Bihar, India",
-      description: "Focused on Science and Mathematics"
-    },
-    {
-      id: 3,
-      degree: "Matriculation (10th Grade)",
-      school: "Manav Bharti National School",
-      duration: "Apr 2019 - Mar 2020",
-      percentage: "86.40%",
-      location: "Bihar, India",
-      description: "Strong academic performance with excellence in STEM subjects"
-    }
-  ]
-
   return (
-    <section id="education" className="education parallax-section" data-parallax-speed="0.14" ref={ref}>
+    <section id="education" className="section education">
       <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">Education</h2>
-          <p className="section-subtitle">Academic journey and qualifications</p>
+        <div className="section-eyebrow-row">
+          <span className="section-index">05</span>
+          <span className="section-eyebrow">Education</span>
+          <span className="section-rule" aria-hidden="true" />
         </div>
-        
-        <div className="education-timeline">
-          {education.map((item, index) => (
-            <div key={item.id} className="education-item fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
-              <div className="education-marker">
-                <div className="marker-dot"></div>
-                {index < education.length - 1 && <div className="marker-line"></div>}
+
+        <div className="section-header-split">
+          <motion.h2
+            className="section-heading"
+            initial={{ opacity: 0, y: 26 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.7, ease: revealEase }}
+          >
+            Academic <span className="text-coral">Journey</span>
+          </motion.h2>
+          <motion.p
+            className="section-subcopy"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: revealEase }}
+          >
+            Formal computer science education and STEM foundations that shaped my
+            engineering approach.
+          </motion.p>
+        </div>
+
+        <div className="timeline">
+          {EDUCATION.map((item, idx) => (
+            <motion.article
+              key={item.id}
+              className="timeline-item"
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65, delay: idx * 0.08, ease: revealEase }}
+            >
+              <div className="timeline-date-col">
+                <span className="timeline-date">{item.duration}</span>
+                <span className="timeline-score">{item.score}</span>
               </div>
-              
-              <div className="education-card">
-                <div className="education-header">
-                  <div>
-                    <h3 className="education-degree">{item.degree}</h3>
-                    <p className="education-school">{item.school}</p>
-                  </div>
-                  <div className="education-meta">
-                    <span className="education-duration">{item.duration}</span>
-                    <span className="education-score">
-                      {item.gpa || item.percentage}
-                    </span>
-                  </div>
-                </div>
-                
-                <div className="education-body">
-                  <p className="education-location">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                      <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                    {item.location}
-                  </p>
-                  <p className="education-description">{item.description}</p>
-                </div>
+
+              <div className="timeline-marker" aria-hidden="true">
+                <span className="timeline-dot" />
+                {idx < EDUCATION.length - 1 && <span className="timeline-line" />}
               </div>
-            </div>
+
+              <div className="timeline-content">
+                <h3 className="timeline-degree">{item.degree}</h3>
+                <p className="timeline-institution">{item.institution}</p>
+                <p className="timeline-desc">{item.description}</p>
+                <span className="timeline-location">
+                  <MapPin size={13} className="accent-icon" />
+                  {item.location}
+                </span>
+              </div>
+            </motion.article>
           ))}
         </div>
       </div>

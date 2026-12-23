@@ -1,185 +1,190 @@
-import { useScrollAnimation } from '../hooks/useScrollAnimation'
-import { Trophy, Star, Award, Certificate } from './Icons'
-import { motion } from 'framer-motion'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowUpRight, Award, FileCheck2, Eye, X } from 'lucide-react'
+import { ACHIEVEMENTS, CERTIFICATIONS } from '../data/portfolioData'
+
+const revealEase = [0.22, 1, 0.36, 1]
 
 function Achievements() {
-  const ref = useScrollAnimation()
-  const columnVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        ease: 'easeInOut'
-      }
-    }
-  }
+  const [previewCert, setPreviewCert] = useState(null)
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: 'easeInOut' }
+  useEffect(() => {
+    if (!previewCert) return undefined
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setPreviewCert(null)
     }
-  }
-
-  const achievements = [
-    {
-  id: 1,
-  title: "1st Position - Full Throttle (ADVITIYA'24)",
-  description: "Secured 1st position in the 'Full Throttle' event at ADVITIYA'24, IIT Ropar, as part of team KYB, demonstrating strong teamwork, technical skills, and competitive problem-solving.",
-  Icon: Trophy,
-  certificateImage: "https://drive.google.com/file/d/1puYyVPc51OnVBmAmvD3SsVrD-tXIzFib/view?usp=drive_link"
-},
-    {
-      id: 2,
-      title: "5-Star C++ badge on HackerRank",
-      description: "Achieved 5-Star rating in C++ on HackerRank platform, showcasing competitive programming expertise",
-      Icon: Star,
-      profileLink: "https://www.hackerrank.com/profile/amanverma130604"
-    },
-    {
-      id: 3,
-      title: "5 star Problem Solving badge on HackerRank",
-      description: "Earned the prestigious 5-star Problem Solving badge on HackerRank, demonstrating advanced problem-solving skills and consistent performance in coding challenges.",
-      Icon: Star,
-      profileLink: "https://www.hackerrank.com/profile/amanverma130604"
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
     }
-  ]
-
-  const certifications = [
-    {
-      id: 1,
-      title: "Cloud Computing",
-      provider: "NPTEL",
-      date: "Oct 2025",
-      link: "https://drive.google.com/file/d/1NL28-46DsT0sasnZFqSlQ8TMSwJTu9vC/view?usp=drive_link"
-    },
-    {
-      id: 2,
-      title: "ChatGPT Prompt: All Essentials for Beginners",
-      provider: "Infosys",
-      date: "Sep 2025",
-      link: "https://drive.google.com/file/d/1P7huQoqMUNYfQ0cw6LYZE-vk8Am-h2tV/view?usp=drive_link"
-    },
-    {
-      id: 3,
-      title: "Build Generative AI Apps with No Code Tools",
-      provider: "Infosys",
-      date: "Sep 2025",
-      link: "https://drive.google.com/file/d/1g84WiKoIspu2gTz5xGIl6lhtRuNjmtWD/view?usp=drive_link"
-    },
-    {
-      id: 4,
-      title: "Data Structure and Algorithms",
-      provider: "LPU",
-      date: "Jul 2025",
-      link: "https://drive.google.com/file/d/1RIMwjSaKfha0ugzBEwdkZd6dSwO8D9Gj/view?usp=drive_link"
-    }
-  ]
+  }, [previewCert])
 
   return (
-    <section id="achievements" className="achievements parallax-section" data-parallax-speed="0.1" ref={ref}>
+    <section id="achievements" className="section section--secondary achievements">
       <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">Achievements & Certifications</h2>
-          <p className="section-subtitle">Recognition and credentials that demonstrate my expertise</p>
+        <div className="section-eyebrow-row">
+          <span className="section-index">06</span>
+          <span className="section-eyebrow">Recognition &amp; Credentials</span>
+          <span className="section-rule" aria-hidden="true" />
         </div>
-        
-        <div className="achievements-wrapper">
-          <div className="achievements-section">
-            <div className="subsection-header">
-              <Award />
-              <h3 className="subsection-title">Achievements</h3>
-            </div>
-            <motion.div
-              className="achievements-list"
-              variants={columnVariants}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.2 }}
-            >
-              {achievements.map((item, index) => (
-                <motion.div
-                  key={item.id}
-                  className="achievement-item fade-in"
-                  variants={itemVariants}
-                  transition={{ delay: index * 0.08, ease: 'easeInOut' }}
-                >
-                  <div className="achievement-icon-wrapper">
-                    <item.Icon />
-                  </div>
-                  <div className="achievement-content">
-                    <h4>{item.title}</h4>
-                    <p>{item.description}</p>
-                    {item.certificateImage && (
-                      <a
-                        href={item.certificateImage}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="view-btn"
-                      >
-                        View Certificate
-                      </a>
-                    )}
-                    {item.profileLink && (
-                      <a
-                        href={item.profileLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="view-btn"
-                      >
-                        View Profile
-                      </a>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
 
-          <div className="certifications-section">
-            <div className="subsection-header">
-              <Certificate />
-              <h3 className="subsection-title">Certifications</h3>
+        <div className="achievements-grid">
+          {/* Achievements Column */}
+          <div className="achievements-col">
+            <div className="subhead-row">
+              <Award size={18} className="accent-icon" />
+              <h2 className="subhead-title">Achievements</h2>
             </div>
-            <motion.div
-              className="certifications-list"
-              variants={columnVariants}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.2 }}
-            >
-              {certifications.map((cert, index) => (
-                <motion.div
-                  key={cert.id}
-                  className="certification-item fade-in"
-                  variants={itemVariants}
-                  transition={{ delay: index * 0.08, ease: 'easeInOut' }}
+
+            <div className="achievement-cards">
+              {ACHIEVEMENTS.map((item, idx) => (
+                <motion.article
+                  key={item.id}
+                  className="achievement-card"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.6, delay: idx * 0.08, ease: revealEase }}
                 >
-                  <div className="certification-number">{cert.id}</div>
-                  <div className="cert-content">
-                    <h4>{cert.title}</h4>
-                    <div className="cert-meta">
-                      <span className="cert-provider">{cert.provider}</span>
-                      <span className="cert-date">{cert.date}</span>
-                    </div>
+                  <div className="achievement-card__top">
+                    <span className="achievement-tag">{item.tag}</span>
+                    <span className="achievement-org">{item.organization}</span>
+                  </div>
+                  <h3 className="achievement-card__title">{item.title}</h3>
+                  <p className="achievement-card__desc">{item.description}</p>
+                  <div className="achievement-card__actions">
                     <a
-                      href={cert.link}
+                      href={item.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="cert-link-btn"
+                      className="inline-link"
                     >
-                      View Certification
+                      <span>{item.linkLabel}</span>
+                      <ArrowUpRight size={15} className="btn-arrow" />
                     </a>
+                    {item.previewImage && (
+                      <button
+                        type="button"
+                        className="inline-link inline-link--muted"
+                        onClick={() => setPreviewCert(item)}
+                      >
+                        <Eye size={14} />
+                        <span>Preview</span>
+                      </button>
+                    )}
                   </div>
-                </motion.div>
+                </motion.article>
               ))}
-            </motion.div>
+            </div>
+          </div>
+
+          {/* Certifications Column */}
+          <div className="certifications-col">
+            <div className="subhead-row">
+              <FileCheck2 size={18} className="accent-icon" />
+              <h2 className="subhead-title">Certifications</h2>
+            </div>
+
+            <div className="cert-list">
+              {CERTIFICATIONS.map((cert, idx) => {
+                const content = (
+                  <>
+                    <span className="cert-row__num">{String(cert.id).padStart(2, '0')}</span>
+                    <div className="cert-row__body">
+                      <h3 className="cert-row__title">{cert.title}</h3>
+                      <div className="cert-row__meta">
+                        <span>{cert.provider}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{cert.date}</span>
+                      </div>
+                      {cert.description && (
+                        <p className="cert-row__desc">{cert.description}</p>
+                      )}
+                    </div>
+                    {cert.link && (
+                      <span className="cert-row__arrow" aria-hidden="true">
+                        <ArrowUpRight size={18} />
+                      </span>
+                    )}
+                  </>
+                )
+
+                return cert.link ? (
+                  <motion.a
+                    key={cert.id}
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cert-row"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.55, delay: idx * 0.06, ease: revealEase }}
+                  >
+                    {content}
+                  </motion.a>
+                ) : (
+                  <motion.div
+                    key={cert.id}
+                    className="cert-row cert-row--static"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.55, delay: idx * 0.06, ease: revealEase }}
+                  >
+                    {content}
+                  </motion.div>
+                )
+              })}
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Certificate Preview Modal */}
+      <AnimatePresence>
+        {previewCert && (
+          <motion.div
+            className="cert-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPreviewCert(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${previewCert.title} certificate preview`}
+          >
+            <motion.div
+              className="cert-modal"
+              initial={{ opacity: 0, scale: 0.94, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 20 }}
+              transition={{ duration: 0.3, ease: revealEase }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="cert-modal__head">
+                <div>
+                  <h3>{previewCert.title}</h3>
+                  <p>{previewCert.organization}</p>
+                </div>
+                <button
+                  type="button"
+                  className="cert-modal__close"
+                  onClick={() => setPreviewCert(null)}
+                  aria-label="Close certificate preview"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+              <div className="cert-modal__media">
+                <img src={previewCert.previewImage} alt={previewCert.title} />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }

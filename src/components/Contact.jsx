@@ -1,186 +1,166 @@
 import { useState } from 'react'
-import { useScrollAnimation } from '../hooks/useScrollAnimation'
-import { Mail, Phone, Linkedin, Github, Send, Check } from './Icons'
+import { motion } from 'framer-motion'
+import { ArrowUpRight, Check, Copy, Mail, Phone, Code2 } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from './Icons'
+import { PROFILE, REPOSITORIES } from '../data/portfolioData'
+
+const revealEase = [0.22, 1, 0.36, 1]
 
 function Contact() {
-  const ref = useScrollAnimation()
-  const repositories = [
+  const [copied, setCopied] = useState(false)
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2400)
+    } catch {
+      window.location.href = PROFILE.socials.email
+    }
+  }
+
+  const contactChannels = [
     {
-      name: 'WheelWings',
-      description: 'Cloud-ready tour management platform',
-      link: 'https://github.com/aman130604/WheelWings'
+      label: 'Email',
+      value: PROFILE.email,
+      href: PROFILE.socials.email,
+      icon: Mail,
+      external: false,
     },
     {
-      name: 'SkyBot-Airport-Assistant',
-      description: 'Airport navigation chatbot project',
-      link: 'https://github.com/aman130604/SkyBot'
-    }
+      label: 'Phone',
+      value: PROFILE.phone,
+      href: PROFILE.phoneHref,
+      icon: Phone,
+      external: false,
+    },
+    {
+      label: 'LinkedIn',
+      value: 'linkedin.com/in/aman-0w12',
+      href: PROFILE.socials.linkedin,
+      icon: LinkedinIcon,
+      external: true,
+    },
+    {
+      label: 'GitHub',
+      value: 'github.com/aman130604',
+      href: PROFILE.socials.github,
+      icon: GithubIcon,
+      external: true,
+    },
+    {
+      label: 'HackerRank',
+      value: 'hackerrank.com/profile/amanverma130604',
+      href: PROFILE.socials.hackerrank,
+      icon: Code2,
+      external: true,
+    },
   ]
-
-  const quickReviewChecklist = [
-    'Check grammar and spelling before sharing the portfolio.',
-    'Remove repeated or unnecessary words from section descriptions.',
-    'Keep each project outcome clear and measurable in one or two lines.'
-  ]
-
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  })
-  const [submitted, setSubmitted] = useState(false)
-
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }))
-  }
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    if (!formData.name || !formData.email || !formData.message) {
-      alert('Please fill in all fields')
-      return
-    }
-    
-    setSubmitted(true)
-    setFormData({ name: '', email: '', message: '' })
-    setTimeout(() => setSubmitted(false), 3000)
-  }
 
   return (
-    <section id="contact" className="contact parallax-section" data-parallax-speed="0.18" ref={ref}>
+    <section id="contact" className="contact-section">
       <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">Get In Touch</h2>
-          <p className="section-subtitle">Let's connect and discuss your next project</p>
+        <div className="contact-eyebrow-row">
+          <span className="contact-index">07</span>
+          <span className="contact-eyebrow">Get In Touch</span>
+          <span className="contact-rule" aria-hidden="true" />
         </div>
-        
-        <div className="contact-wrapper">
-          <div className="contact-info">
-            <h3>Reach out to me</h3>
-            <p>I'm always open to new opportunities, collaborations, and interesting projects. Feel free to contact me anytime!</p>
 
-            <div className="repo-block">
-              <h4>Featured GitHub Repositories</h4>
-              <ul className="repo-list">
-                {repositories.map((repo) => (
-                  <li key={repo.name}>
-                    <a href={repo.link} target="_blank" rel="noopener noreferrer" className="repo-link">
-                      {repo.name}
-                    </a>
-                    <p>{repo.description}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            
-            <div className="contact-methods">
-              <a href="mailto:amanverma130604@gmail.com" className="contact-method">
-                <div className="contact-icon">
-                  <Mail />
-                </div>
-                <div>
-                  <p className="contact-label">Email</p>
-                  <p className="contact-value">amanverma130604@gmail.com</p>
-                </div>
-              </a>
-              
-              <a href="tel:+919523878059" className="contact-method">
-                <div className="contact-icon">
-                  <Phone />
-                </div>
-                <div>
-                  <p className="contact-label">Phone</p>
-                  <p className="contact-value">+91-9523878059</p>
-                </div>
-              </a>
-              
-              <a href="https://www.linkedin.com/in/aman-0w12" target="_blank" rel="noopener noreferrer" className="contact-method">
-                <div className="contact-icon">
-                  <Linkedin />
-                </div>
-                <div>
-                  <p className="contact-label">LinkedIn</p>
-                  <p className="contact-value">linkedin.com/in/aman-0w12</p>
-                </div>
-              </a>
-              
-              <a href="https://github.com/aman130604" target="_blank" rel="noopener noreferrer" className="contact-method">
-                <div className="contact-icon">
-                  <Github />
-                </div>
-                <div>
-                  <p className="contact-label">GitHub</p>
-                  <p className="contact-value">github.com/aman130604</p>
-                </div>
-              </a>
-            </div>
-          </div>
+        <motion.h2
+          className="contact-heading"
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.8, ease: revealEase }}
+        >
+          LET&apos;S BUILD
+          <br />
+          SOMETHING GREAT.
+        </motion.h2>
 
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label htmlFor="name">Full Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="John Doe"
-                required
-              />
-            </div>
-            
-            <div className="form-group">
-              <label htmlFor="email">Email Address</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="your@email.com"
-                required
-              />
-            </div>
-            
-            <div className="form-group">
-              <label htmlFor="message">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Tell me about your project..."
-                rows="5"
-                required
-              ></textarea>
-            </div>
-            
-            <button type="submit" className="submit-btn">
-              {submitted ? (
+        <motion.div
+          className="contact-cta-bar"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, delay: 0.1, ease: revealEase }}
+        >
+          <p className="contact-lead">
+            Open to new opportunities, collaborations, and interesting software projects.
+            Reach out directly anytime.
+          </p>
+
+          <div className="contact-actions">
+            <a href={PROFILE.socials.email} className="btn-dark">
+              <span>Say Hello</span>
+              <ArrowUpRight className="btn-arrow" size={18} strokeWidth={2.2} />
+            </a>
+            <button
+              type="button"
+              className="btn-dark-outline"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+            >
+              {copied ? (
                 <>
-                  <Check /> Message Sent!
+                  <Check size={16} />
+                  <span>Copied Email</span>
                 </>
               ) : (
                 <>
-                  <Send /> Send Message
+                  <Copy size={16} />
+                  <span>Copy Email</span>
                 </>
               )}
             </button>
+          </div>
+        </motion.div>
 
-            <div className="review-checklist">
-              <h4>Quick Review Checklist</h4>
-              <ul className="plain-list">
-                {quickReviewChecklist.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+        <div className="contact-grid">
+          <div className="contact-channels">
+            {contactChannels.map((channel) => {
+              const Icon = channel.icon
+              return (
+                <a
+                  key={channel.label}
+                  href={channel.href}
+                  target={channel.external ? '_blank' : undefined}
+                  rel={channel.external ? 'noopener noreferrer' : undefined}
+                  className="contact-row"
+                >
+                  <div className="contact-row__left">
+                    <Icon size={17} />
+                    <span className="contact-row__label">{channel.label}</span>
+                  </div>
+                  <div className="contact-row__right">
+                    <span className="contact-row__value">{channel.value}</span>
+                    <ArrowUpRight size={17} className="btn-arrow" />
+                  </div>
+                </a>
+              )
+            })}
+          </div>
+
+          <div className="contact-repos">
+            <span className="contact-repos__title">Featured Projects</span>
+            <div className="contact-repos__list">
+              {REPOSITORIES.map((repo) => (
+                <a
+                  key={repo.name}
+                  href={repo.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-repo-card"
+                >
+                  <div>
+                    <h3>{repo.name}</h3>
+                    <p>{repo.description}</p>
+                  </div>
+                  <ArrowUpRight size={18} className="btn-arrow" />
+                </a>
+              ))}
             </div>
-          </form>
+          </div>
         </div>
       </div>
     </section>

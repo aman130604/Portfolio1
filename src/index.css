@@ -1,14 +1,41 @@
 :root {
-  font-family: 'Sora', 'Space Grotesk', 'Avenir Next', 'Segoe UI', sans-serif;
+  --bg: #0f0f0f;
+  --bg-secondary: #151515;
+  --bg-card: #1a1a1a;
+  --bg-elevated: #222222;
+  --accent: #ff6657;
+  --accent-hover: #ff7c6f;
+  --accent-soft: rgba(255, 102, 87, 0.12);
+  --text: #f5f3ef;
+  --text-secondary: #c7c4be;
+  --text-muted: #999999;
+  --text-dim: #666666;
+  --border: #292929;
+  --border-strong: #3d3d3d;
+
+  --font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --container-max: 1360px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-height: 76px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: var(--font-body);
   line-height: 1.6;
   font-weight: 400;
+  color: var(--text);
+  background-color: var(--bg);
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -16,13 +43,18 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg);
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #050816;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: clip;
 }
 
 #root {
@@ -30,36 +62,66 @@ body {
   min-height: 100vh;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+}
+
 a {
-  text-decoration: inherit;
-  transition: color 0.3s ease;
+  color: inherit;
+  text-decoration: none;
 }
 
 button {
   cursor: pointer;
-  transition: all 0.3s ease;
   font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  margin: 0;
-  padding: 0;
+ul,
+ol {
+  list-style: none;
 }
 
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+::selection {
+  background-color: var(--accent);
+  color: var(--bg);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f2f2f;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
